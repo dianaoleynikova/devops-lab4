@@ -1,0 +1,18 @@
+---
+- name: Configure all VMs (common setup)
+  hosts: all
+  become: true
+  roles:
+    - common
+
+- name: Configure DB VM
+  hosts: db
+  become: true
+  roles:
+    - db
+
+- name: Configure Worker VM (app + nginx)
+  hosts: workers
+  become: true
+  roles:
+    - worker

@@ -1,0 +1,5 @@
+# Copy this file to terraform.tfvars and fill in your values
+
+student_ssh_key = "ssh-ed25519 AAAA... your-key-here"
+ansible_ssh_key = "ssh-ed25519 AAAA... ansible-key-here"
+teacher_ssh_key = "ssh-ed25519 AAAA... teacher-key-here"

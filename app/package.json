@@ -1,0 +1,14 @@
+{
+  "name": "tasktracker",
+  "version": "1.0.0",
+  "description": "Task Tracker — DevOps Lab 4",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0",
+    "express": "^4.18.0",
+    "pg": "^8.11.0"
+  }
+}

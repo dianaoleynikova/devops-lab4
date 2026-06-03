@@ -1,0 +1,18 @@
+---
+# ── App config ────────────────────────────────────────────────────────────────
+app_port: 5000
+app_user: app
+app_dir: /opt/tasktracker
+
+# ── DB config ────────────────────────────────────────────────────────────────
+db_port: 5432
+db_name: tasktracker
+db_user: tasktracker
+db_password: "changeme_in_vault"
+
+# ── Users ─────────────────────────────────────────────────────────────────────
+operator_password: "12345678"
+teacher_password: "12345678"
+
+# ── Nginx ─────────────────────────────────────────────────────────────────────
+nginx_port: 80

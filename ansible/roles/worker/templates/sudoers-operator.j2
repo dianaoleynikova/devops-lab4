@@ -1,0 +1,8 @@
+# Managed by Ansible — do not edit manually
+# operator: limited sudo for tasktracker service management only
+
+operator ALL=(ALL) NOPASSWD: /usr/bin/systemctl start tasktracker
+operator ALL=(ALL) NOPASSWD: /usr/bin/systemctl stop tasktracker
+operator ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart tasktracker
+operator ALL=(ALL) NOPASSWD: /usr/bin/systemctl status tasktracker
+operator ALL=(ALL) NOPASSWD: /usr/bin/systemctl reload nginx

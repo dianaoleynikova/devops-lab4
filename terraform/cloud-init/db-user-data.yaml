@@ -1,0 +1,45 @@
+#cloud-config
+
+hostname: db
+fqdn: db.local
+
+users:
+  - name: ansible
+    gecos: "Ansible automation user"
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${ansible_ssh_key}
+
+  - name: teacher
+    gecos: "Teacher verification user"
+    shell: /bin/bash
+    sudo: ALL=(ALL:ALL) ALL
+    lock_passwd: false
+    passwd: "$6$rounds=4096$saltsalt$bKJZGz1NRWZb4IHH0zKFBlj4WW/Lq3Mxy4ySLTmMKUjqDQJA.Bh9H6L0rMk5E5n8JoqZHzQqCXhXYb.oqCY/"
+    ssh_authorized_keys:
+      - ${teacher_ssh_key}
+
+  - name: student
+    gecos: "Student user"
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${student_ssh_key}
+
+package_update: true
+packages:
+  - qemu-guest-agent
+  - python3
+
+runcmd:
+  - systemctl enable --now qemu-guest-agent
+
+write_files:
+  - path: /home/student/gradebook
+    content: |
+      19
+    owner: student:student
+    permissions: '0644'

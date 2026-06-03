@@ -1,0 +1,14 @@
+terraform/.terraform/
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/terraform.tfvars
+terraform/.terraform.lock.hcl
+
+ansible/*.retry
+ansible/group_vars/vault.yml
+
+app/node_modules/
+app/.env
+
+*.log
+.DS_Store

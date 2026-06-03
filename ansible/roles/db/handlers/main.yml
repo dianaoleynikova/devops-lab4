@@ -1,0 +1,6 @@
+---
+- name: restart postgresql
+  systemd:
+    name: postgresql@18-main
+    state: restarted
+

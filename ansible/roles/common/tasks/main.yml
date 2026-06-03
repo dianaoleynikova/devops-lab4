@@ -1,0 +1,41 @@
+---
+- name: Create operator user (worker VM only)
+  user:
+    name: operator
+    shell: /bin/bash
+    create_home: true
+    password: "{{ operator_password | password_hash('sha512') }}"
+  when: "'workers' in group_names"
+
+- name: Create teacher user
+  user:
+    name: teacher
+    shell: /bin/bash
+    create_home: true
+    password: "{{ teacher_password | password_hash('sha512') }}"
+
+- name: Add teacher to sudo group
+  user:
+    name: teacher
+    groups: sudo
+    append: true
+
+- name: Create student user
+  user:
+    name: student
+    shell: /bin/bash
+    create_home: true
+
+- name: Create /home/student/gradebook
+  copy:
+    dest: /home/student/gradebook
+    content: "19\n"
+    owner: student
+    group: student
+    mode: "0644"
+
+- name: Ensure python3 is installed
+  apt:
+    name: python3
+    state: present
+    update_cache: true
